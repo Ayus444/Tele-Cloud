@@ -1,0 +1,39 @@
+services:
+  # ─── Backend API (Web Service) ───────────────────────────────────────────────
+  - type: web
+    name: telecloud-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false          # you fill this in the Render dashboard
+      - key: TELEGRAM_CHANNEL_ID
+        sync: false          # you fill this in the Render dashboard
+      - key: MONGODB_URI
+        sync: false          # paste your MongoDB Atlas URI
+      - key: JWT_SECRET
+        generateValue: true  # Render auto-generates a secure random value
+      - key: FRONTEND_URL
+        sync: false          # paste your frontend Render URL after first deploy
+
+  # ─── Frontend (Static Site) ──────────────────────────────────────────────────
+  - type: web
+    name: telecloud-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false          # paste your backend Render URL + /api
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

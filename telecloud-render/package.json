@@ -1,0 +1,16 @@
+{
+  "name": "telecloud",
+  "version": "1.0.0",
+  "description": "TeleCloud - Google Drive-style app powered by Telegram",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm start --prefix frontend",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "start:backend": "npm start --prefix backend",
+    "setup": "cp backend/.env.example backend/.env && echo '✅ Copied .env.example to .env — please fill in your credentials'"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
